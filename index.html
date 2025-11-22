@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Liquid Motion</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #000;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .blob-container {
+        width: 260px;
+        height: 260px;
+        position: relative;
+    }
+
+    /* Outer liquid glow */
+    .liquid-glow {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, white 40%, #ddd);
+        border-radius: 50%;
+        filter: blur(14px);
+        z-index: 1;
+    }
+
+    /* Image + text area */
+    .blob {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        z-index: 2;
+    }
+
+    /* ✔ Image will be crystal clear now */
+    .blob img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 1;           /* full clarity */
+        mix-blend-mode: normal; /* no blending */
+    }
+
+    /* Text */
+    .text {
+        position: absolute;
+        font-size: 38px;
+        font-weight: bold;
+        color: #fff;
+        text-shadow: 0 0 10px #000;
+        pointer-events: none;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 3;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="blob-container">
+    <div class="liquid-glow"></div>
+
+    <div class="blob">
+        <img src="ad.jpg" alt="">
+        <div class="text">mota</div>
+    </div>
+</div>
+
+<script>
+    const container = document.querySelector(".blob-container");
+    const text = document.querySelector(".text");
+
+    window.addEventListener("deviceorientation", (e) => {
+        let x = e.gamma;
+        let y = e.beta;
+
+        container.style.transform = `translate(${x}px, ${y}px)`;
+        text.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px)`;
+    });
+</script>
+
+</body>
+</html>
